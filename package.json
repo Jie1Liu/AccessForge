@@ -1,0 +1,28 @@
+{
+  "name": "accessforge",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Autonomous accessibility repair agent with evidence-backed verification.",
+  "license": "Apache-2.0",
+  "packageManager": "pnpm@10.12.4",
+  "engines": {
+    "node": ">=20.19.0",
+    "pnpm": ">=9.15.0"
+  },
+  "scripts": {
+    "dev": "pnpm -r --parallel --filter @accessforge/web --filter @accessforge/benchmark-checkout run dev",
+    "dev:api": "uv run --project apps/api --extra dev uvicorn app.main:app --reload --host 0.0.0.0 --port 8000",
+    "build": "pnpm -r --if-present run build",
+    "test": "pnpm -r --if-present run test",
+    "lint": "pnpm -r --if-present run lint",
+    "typecheck": "pnpm -r --if-present run typecheck",
+    "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm build",
+    "check:api": "uv run --project apps/api --extra dev ruff check --config apps/api/pyproject.toml apps/api/app apps/api/tests apps/api/alembic && uv run --project apps/api --extra dev pytest -c apps/api/pyproject.toml apps/api/tests && uv run --project apps/api --extra dev mypy --config-file apps/api/pyproject.toml apps/api/app",
+    "check:all": "pnpm check && pnpm check:api",
+    "scanner": "pnpm --filter @accessforge/scanner run scan",
+    "benchmark": "pnpm --filter @accessforge/benchmark-checkout run test:e2e",
+    "benchmark:evaluate": "pnpm --filter @accessforge/benchmark-checkout run evaluate:sample",
+    "compose:up": "docker compose up --build",
+    "compose:down": "docker compose down --remove-orphans"
+  }
+}

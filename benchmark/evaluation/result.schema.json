@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://accessforge.local/schemas/benchmark-results-1.0.json",
+  "title": "AccessForge benchmark result dataset",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "benchmarkId", "datasetKind", "description", "protocols", "records"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "schemaVersion": { "const": "1.0" },
+    "benchmarkId": { "type": "string", "minLength": 1 },
+    "datasetKind": { "enum": ["deterministic-sample", "measured-run"] },
+    "description": { "type": "string", "minLength": 1 },
+    "sampleDisclaimer": { "type": "string", "minLength": 1 },
+    "protocols": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["baseline", "accessforge"],
+      "properties": {
+        "baseline": { "$ref": "#/$defs/protocol" },
+        "accessforge": { "$ref": "#/$defs/protocol" }
+      }
+    },
+    "records": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/record" }
+    }
+  },
+  "$defs": {
+    "protocol": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "description"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "description": { "type": "string", "minLength": 1 }
+      }
+    },
+    "verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "accessibility", "task", "visual"],
+      "properties": {
+        "code": { "enum": ["pass", "fail", "not-run"] },
+        "accessibility": { "enum": ["pass", "fail", "not-run"] },
+        "task": { "enum": ["pass", "fail", "not-run"] },
+        "visual": { "enum": ["pass", "fail", "not-run"] }
+      }
+    },
+    "record": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "runId", "system", "caseId", "trial", "detected", "rootCauseCorrect",
+        "repairAttempted", "verification", "candidateAccepted", "introducedRegression",
+        "initialCandidateRejected", "recovered", "humanDecision", "measuredCostUsd", "failureReason"
+      ],
+      "properties": {
+        "runId": { "type": "string", "minLength": 1 },
+        "system": { "enum": ["baseline", "accessforge"] },
+        "caseId": { "type": "string", "pattern": "^AF-[A-Z]+-[0-9]{3}$" },
+        "trial": { "type": "integer", "minimum": 1 },
+        "commit": { "type": "string" },
+        "model": {
+          "oneOf": [
+            { "type": "null" },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["provider", "id", "temperature", "maxTokens"],
+              "properties": {
+                "provider": { "type": "string", "minLength": 1 },
+                "id": { "type": "string", "minLength": 1 },
+                "temperature": { "type": "number", "minimum": 0 },
+                "maxTokens": { "type": "integer", "minimum": 1 }
+              }
+            }
+          ]
+        },
+        "promptVersion": { "type": "string", "minLength": 1 },
+        "budgets": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["wallSeconds", "maxModelTokens"],
+          "properties": {
+            "wallSeconds": { "type": "integer", "minimum": 1 },
+            "maxModelTokens": { "type": "integer", "minimum": 1 }
+          }
+        },
+        "environment": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["browser", "viewport", "runner"],
+          "properties": {
+            "browser": { "type": "string", "minLength": 1 },
+            "viewport": { "type": "string", "pattern": "^[0-9]+x[0-9]+$" },
+            "runner": { "type": "string", "minLength": 1 }
+          }
+        },
+        "startedAt": { "type": "string", "format": "date-time" },
+        "endedAt": { "type": "string", "format": "date-time" },
+        "detected": { "type": "boolean" },
+        "rootCauseCorrect": { "type": ["boolean", "null"] },
+        "repairAttempted": { "type": "boolean" },
+        "verification": { "$ref": "#/$defs/verification" },
+        "candidateAccepted": { "type": "boolean" },
+        "introducedRegression": { "type": ["boolean", "null"] },
+        "initialCandidateRejected": { "type": "boolean" },
+        "recovered": { "type": ["boolean", "null"] },
+        "humanDecision": { "enum": ["accept", "reject", "not-reviewed"] },
+        "measuredCostUsd": { "type": ["number", "null"], "minimum": 0 },
+        "failureReason": { "type": ["string", "null"] }
+      }
+    }
+  }
+}

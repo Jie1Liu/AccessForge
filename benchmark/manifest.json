@@ -1,0 +1,192 @@
+{
+  "$schema": "./manifest.schema.json",
+  "schemaVersion": "1.0",
+  "benchmarkId": "accessforge-checkout-v1",
+  "title": "AccessForge deterministic checkout accessibility benchmark",
+  "fixtureKind": "deterministic",
+  "claimBoundary": "These fixtures test eight declared repair contracts. Passing them is not a WCAG conformance claim and is not evidence of model quality without measured runs.",
+  "application": {
+    "path": "checkout",
+    "route": "/",
+    "modes": {
+      "before": "Intentionally broken ground-truth state",
+      "after": "Reference repair that passes every declared contract",
+      "regressed": "Semantically repaired candidate with an intentional visual regression"
+    }
+  },
+  "cases": [
+    {
+      "id": "AF-KBD-001",
+      "slug": "keyboard-focus",
+      "category": "keyboard-focus",
+      "title": "Keyboard-reachable delivery edit control",
+      "userTask": "Using only the keyboard, edit the delivery address.",
+      "failureCondition": "The edit control is a span with button role, is absent from the tab order, and cannot be activated with Enter or Space.",
+      "acceptanceCriteria": [
+        "The control is reachable in the natural tab order.",
+        "Enter activates the control without pointer input.",
+        "A visible focus indicator remains present."
+      ],
+      "oracles": [
+        "tests/accessibility.spec.ts: keyboard focus contract",
+        "browser tab-order and activation replay"
+      ],
+      "standards": [
+        { "id": "WCAG-2.1.1", "name": "Keyboard" },
+        { "id": "WCAG-2.4.3", "name": "Focus Order" },
+        { "id": "WCAG-2.4.7", "name": "Focus Visible" }
+      ],
+      "selector": "[data-contract-id='AF-KBD-001']"
+    },
+    {
+      "id": "AF-MODAL-002",
+      "slug": "inaccessible-modal",
+      "category": "modal",
+      "title": "Operable shipping-options modal",
+      "userTask": "Open shipping options, inspect the choices, close the modal, and continue checkout using only the keyboard.",
+      "failureCondition": "The overlay has no dialog semantics, initial focus, contained tab sequence, Escape behavior, or trigger focus restoration.",
+      "acceptanceCriteria": [
+        "The modal exposes a named dialog with aria-modal=true.",
+        "Initial focus enters the dialog and Tab/Shift+Tab stay within it.",
+        "Escape closes the dialog and restores focus to the trigger."
+      ],
+      "oracles": [
+        "tests/accessibility.spec.ts: modal contract",
+        "browser focus-loop and focus-restoration replay"
+      ],
+      "standards": [
+        { "id": "WCAG-2.1.2", "name": "No Keyboard Trap" },
+        { "id": "WCAG-2.4.3", "name": "Focus Order" },
+        { "id": "WCAG-4.1.2", "name": "Name, Role, Value" },
+        { "id": "WAI-ARIA-APG-DIALOG", "name": "Modal Dialog Pattern" }
+      ],
+      "selector": "[data-contract-id='AF-MODAL-002']"
+    },
+    {
+      "id": "AF-LABEL-003",
+      "slug": "missing-form-label",
+      "category": "missing-label",
+      "title": "Programmatic form labels",
+      "userTask": "Identify and complete the email and card-number fields with assistive technology.",
+      "failureCondition": "Visible label-like text is rendered as spans and is not programmatically associated with either input.",
+      "acceptanceCriteria": [
+        "Each input has a persistent programmatic label matching its visible label.",
+        "The repaired fixture has no axe label violation."
+      ],
+      "oracles": [
+        "tests/accessibility.spec.ts: missing label contract",
+        "axe-core label rule"
+      ],
+      "standards": [
+        { "id": "WCAG-1.3.1", "name": "Info and Relationships" },
+        { "id": "WCAG-3.3.2", "name": "Labels or Instructions" },
+        { "id": "WCAG-4.1.2", "name": "Name, Role, Value" }
+      ],
+      "selector": "[data-contract-id='AF-LABEL-003']"
+    },
+    {
+      "id": "AF-NAME-005",
+      "slug": "unclear-button-name",
+      "category": "unclear-name",
+      "title": "Specific order action name",
+      "userTask": "Determine what the final checkout button will do and the amount it will charge.",
+      "failureCondition": "The final action is named only Confirm, which omits both the action and transaction amount.",
+      "acceptanceCriteria": [
+        "The accessible name identifies the order action.",
+        "The accessible name includes the amount."
+      ],
+      "oracles": [
+        "tests/accessibility.spec.ts: unclear name contract",
+        "accessible-role name query"
+      ],
+      "standards": [
+        { "id": "WCAG-2.4.6", "name": "Headings and Labels" }
+      ],
+      "selector": "[data-contract-id='AF-NAME-005']"
+    },
+    {
+      "id": "AF-COLOR-004",
+      "slug": "color-only-error",
+      "category": "color-only-error",
+      "title": "Textual card-number error",
+      "userTask": "Understand why the card-number field is invalid without relying on color perception.",
+      "failureCondition": "A red border and red dot are the only error cues; no error text is associated with the field.",
+      "acceptanceCriteria": [
+        "Specific error text explains the invalid value.",
+        "A non-color icon supplements the message.",
+        "aria-describedby associates the message with the card input."
+      ],
+      "oracles": [
+        "tests/accessibility.spec.ts: color-only error contract",
+        "computed accessible description assertion"
+      ],
+      "standards": [
+        { "id": "WCAG-1.4.1", "name": "Use of Color" },
+        { "id": "WCAG-3.3.1", "name": "Error Identification" }
+      ],
+      "selector": "[data-contract-id='AF-COLOR-004']"
+    },
+    {
+      "id": "AF-HEADING-006",
+      "slug": "heading-order",
+      "category": "heading-order",
+      "title": "Sequential checkout heading hierarchy",
+      "userTask": "Navigate the checkout sections by heading.",
+      "failureCondition": "The document jumps from the checkout h1 to a Contact details h3.",
+      "acceptanceCriteria": [
+        "Contact details is an h2 following the page h1.",
+        "The heading outline has no skipped level in the fixture."
+      ],
+      "oracles": [
+        "tests/accessibility.spec.ts: heading order contract",
+        "DOM heading-level sequence assertion"
+      ],
+      "standards": [
+        { "id": "WCAG-1.3.1", "name": "Info and Relationships" },
+        { "id": "WCAG-2.4.6", "name": "Headings and Labels" }
+      ],
+      "selector": "[data-contract-id='AF-HEADING-006']"
+    },
+    {
+      "id": "AF-STATUS-007",
+      "slug": "dynamic-status",
+      "category": "dynamic-status",
+      "title": "Announced order confirmation",
+      "userTask": "Submit the order and learn whether it succeeded without moving focus.",
+      "failureCondition": "The status text changes visually but has no live-region semantics.",
+      "acceptanceCriteria": [
+        "The stable status container exists before submission.",
+        "It exposes a polite status live region.",
+        "Submission updates its text without moving keyboard focus."
+      ],
+      "oracles": [
+        "tests/accessibility.spec.ts: dynamic status contract",
+        "role=status mutation and focus-stability assertion"
+      ],
+      "standards": [
+        { "id": "WCAG-4.1.3", "name": "Status Messages" }
+      ],
+      "selector": "[data-contract-id='AF-STATUS-007']"
+    },
+    {
+      "id": "AF-VISUAL-008",
+      "slug": "visual-regression",
+      "category": "visual-regression",
+      "title": "Stable checkout panel geometry",
+      "userTask": "Complete checkout without content overlap or a layout shift caused by the repair.",
+      "failureCondition": "The intentionally regressed candidate widens and shifts the order summary over checkout content.",
+      "acceptanceCriteria": [
+        "Before and accepted-after panel x positions and widths differ by at most one CSS pixel.",
+        "The intentionally regressed candidate is rejected by the same geometry oracle."
+      ],
+      "oracles": [
+        "tests/visual-regression.spec.ts: accepted geometry stability",
+        "tests/visual-regression.spec.ts: intentional regression rejection"
+      ],
+      "standards": [
+        { "id": "ACCESSFORGE-VISUAL-GUARD", "name": "Declared visual regression contract" }
+      ],
+      "selector": "[data-contract-id='AF-VISUAL-008']"
+    }
+  ]
+}

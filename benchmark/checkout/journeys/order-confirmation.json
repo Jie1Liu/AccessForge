@@ -1,0 +1,28 @@
+{
+  "version": "1.0",
+  "steps": [
+    {
+      "id": "checkout-visible",
+      "action": "assert_visible",
+      "selector": "#checkout-title"
+    },
+    {
+      "id": "place-order",
+      "action": "click",
+      "selector": "[data-contract-id='AF-NAME-005']"
+    },
+    {
+      "id": "confirmation-announced",
+      "action": "assert_text",
+      "selector": "#order-status",
+      "text": "Order confirmed",
+      "match": "contains"
+    },
+    {
+      "id": "checkout-url",
+      "action": "assert_url",
+      "url": "mode=after",
+      "match": "contains"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+region                         = "cn-hangzhou"
+environment                    = "prod"
+acr_instance_id                = "cri-REPLACE_ME"
+acr_registry_domain            = "REPLACE_ME.registry-vpc.cn-hangzhou.aliyuncs.com"
+acr_namespace                  = "accessforge"
+api_image_tag                  = "REPLACE_WITH_GIT_SHA"
+oss_bucket_name                = "REPLACE_WITH_GLOBALLY_UNIQUE_PRIVATE_BUCKET"
+rds_instance_type              = "pg.n2.small.1"
+rds_deletion_protection        = true
+rds_backup_retention_days      = 14
+db_password                    = "REPLACE_VIA_TF_VAR_db_password"
+cors_origins                   = ["https://accessforge.example.com"]
+fc_http_auth_type              = "anonymous"
+mission_max_seconds            = 840
+fc_timeout_seconds             = 900
+fc_async_max_event_age_seconds = 600
+fc_async_retry_attempts        = 0
+demo_mode                      = true
+repository_trusted_local       = false
+
+# First apply leaves FC disabled so the ACR repository can be created. Push the
+# linux/amd64 image, then set this to true and apply again.
+deploy_function = false

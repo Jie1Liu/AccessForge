@@ -1,0 +1,44 @@
+{
+  "name": "@accessforge/scanner",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Safety-bounded Playwright and axe accessibility evidence scanner.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "bin": {
+    "accessforge-scan": "dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "dev": "tsx src/cli.ts",
+    "scan": "tsx src/cli.ts",
+    "build": "tsc -p tsconfig.json",
+    "lint": "tsc -p tsconfig.json --noEmit",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run --exclude tests/dom-summary.browser.test.ts --exclude tests/scanner.browser.test.ts",
+    "test:browser": "vitest run tests/dom-summary.browser.test.ts tests/scanner.browser.test.ts"
+  },
+  "dependencies": {
+    "@axe-core/playwright": "^4.10.2",
+    "commander": "^14.0.0",
+    "ipaddr.js": "^2.2.0",
+    "playwright": "^1.55.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.30",
+    "tsx": "^4.20.3",
+    "typescript": "^5.8.3",
+    "vitest": "^3.2.4"
+  },
+  "engines": {
+    "node": ">=20.11.0"
+  }
+}

@@ -1,0 +1,55 @@
+# Dependencies and build output
+node_modules/
+.cache/
+.pnpm-store/
+.next/
+dist/
+build/
+coverage/
+*.tsbuildinfo
+
+# Runtime and local configuration
+.env
+.env.*
+!.env.example
+*.local
+*.log
+*.pid
+*.db
+*.sqlite
+*.sqlite3
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Browser and benchmark evidence
+playwright-report/
+.playwright-cli/
+test-results/
+/artifacts/
+/evidence/
+/benchmark-results/
+
+# Infrastructure state (never commit credentials or state)
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Editors
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json

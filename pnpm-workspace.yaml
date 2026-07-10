@@ -1,0 +1,10 @@
+packages:
+  - apps/web
+  - packages/*
+  - benchmark/*
+
+injectWorkspacePackages: true
+
+onlyBuiltDependencies:
+  - esbuild
+  - sharp

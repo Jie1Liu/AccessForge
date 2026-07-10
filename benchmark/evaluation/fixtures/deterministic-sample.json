@@ -1,0 +1,88 @@
+{
+  "$schema": "../result.schema.json",
+  "schemaVersion": "1.0",
+  "benchmarkId": "accessforge-checkout-v1",
+  "datasetKind": "deterministic-sample",
+  "description": "Small authored dataset used only to exercise validation and aggregation branches.",
+  "sampleDisclaimer": "SYNTHETIC DETERMINISTIC SAMPLE: these records were not produced by Qwen, AccessForge, a one-shot baseline, or human evaluation and must not be published as model scores.",
+  "protocols": {
+    "baseline": {
+      "name": "One-shot baseline",
+      "description": "Give the issue and allowed source to one model request, apply at most one patch, then run the common verifier."
+    },
+    "accessforge": {
+      "name": "AccessForge workflow",
+      "description": "Explore, collect evidence, map source, patch in isolation, deploy preview, replay, verify, and recover after validator rejection."
+    }
+  },
+  "records": [
+    {
+      "runId": "sample-baseline-kbd-1",
+      "system": "baseline",
+      "caseId": "AF-KBD-001",
+      "trial": 1,
+      "detected": true,
+      "rootCauseCorrect": true,
+      "repairAttempted": true,
+      "verification": { "code": "pass", "accessibility": "pass", "task": "fail", "visual": "pass" },
+      "candidateAccepted": false,
+      "introducedRegression": false,
+      "initialCandidateRejected": true,
+      "recovered": false,
+      "humanDecision": "reject",
+      "measuredCostUsd": null,
+      "failureReason": "Authored example of a task-layer failure."
+    },
+    {
+      "runId": "sample-accessforge-kbd-1",
+      "system": "accessforge",
+      "caseId": "AF-KBD-001",
+      "trial": 1,
+      "detected": true,
+      "rootCauseCorrect": true,
+      "repairAttempted": true,
+      "verification": { "code": "pass", "accessibility": "pass", "task": "pass", "visual": "pass" },
+      "candidateAccepted": true,
+      "introducedRegression": false,
+      "initialCandidateRejected": true,
+      "recovered": true,
+      "humanDecision": "accept",
+      "measuredCostUsd": null,
+      "failureReason": null
+    },
+    {
+      "runId": "sample-baseline-modal-1",
+      "system": "baseline",
+      "caseId": "AF-MODAL-002",
+      "trial": 1,
+      "detected": false,
+      "rootCauseCorrect": null,
+      "repairAttempted": false,
+      "verification": { "code": "not-run", "accessibility": "not-run", "task": "not-run", "visual": "not-run" },
+      "candidateAccepted": false,
+      "introducedRegression": null,
+      "initialCandidateRejected": false,
+      "recovered": null,
+      "humanDecision": "not-reviewed",
+      "measuredCostUsd": null,
+      "failureReason": "Authored example of a missed issue."
+    },
+    {
+      "runId": "sample-accessforge-modal-1",
+      "system": "accessforge",
+      "caseId": "AF-MODAL-002",
+      "trial": 1,
+      "detected": true,
+      "rootCauseCorrect": true,
+      "repairAttempted": true,
+      "verification": { "code": "pass", "accessibility": "pass", "task": "pass", "visual": "fail" },
+      "candidateAccepted": false,
+      "introducedRegression": true,
+      "initialCandidateRejected": true,
+      "recovered": false,
+      "humanDecision": "reject",
+      "measuredCostUsd": null,
+      "failureReason": "Authored example of visual-validator rejection."
+    }
+  ]
+}

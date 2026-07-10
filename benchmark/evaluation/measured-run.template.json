@@ -1,0 +1,18 @@
+{
+  "$schema": "./result.schema.json",
+  "schemaVersion": "1.0",
+  "benchmarkId": "accessforge-checkout-v1",
+  "datasetKind": "measured-run",
+  "description": "Replace this description and add raw records from real executions. Do not edit aggregate totals by hand.",
+  "protocols": {
+    "baseline": {
+      "name": "One-shot Qwen baseline",
+      "description": "One model request, at most one returned patch, then the common verifier."
+    },
+    "accessforge": {
+      "name": "AccessForge workflow",
+      "description": "Exploration, evidence fusion, isolated patching, preview replay, verification, rollback/replan, and approval."
+    }
+  },
+  "records": []
+}

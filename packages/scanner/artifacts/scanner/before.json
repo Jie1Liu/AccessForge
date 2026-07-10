@@ -1,0 +1,329 @@
+{
+  "schemaVersion": "1.0",
+  "scanId": "c1ac412d-a1e0-446e-b86d-dbce5bb5a59f",
+  "requestedUrl": "http://127.0.0.1:4173/?mode=before",
+  "finalUrl": "http://127.0.0.1:4173/?mode=before",
+  "startedAt": "2026-07-10T02:46:26.462Z",
+  "finishedAt": "2026-07-10T02:46:27.811Z",
+  "durationMs": 1349,
+  "policy": {
+    "navigationTimeoutMs": 30000,
+    "totalTimeoutMs": 75000,
+    "maxRedirects": 5,
+    "maxResponseBytes": 5242880,
+    "maxDomBytes": 2097152,
+    "maxScreenshotBytes": 10485760,
+    "maxPageHeight": 12000,
+    "focusSteps": 20,
+    "allowPrivateNetwork": true,
+    "networkProtection": "Private-network access explicitly enabled for local testing."
+  },
+  "page": {
+    "status": 200,
+    "contentType": "text/html",
+    "dom": {
+      "title": "AccessForge Checkout Benchmark",
+      "language": "en",
+      "nodeCount": 64,
+      "interactiveCount": 8,
+      "formControlCount": 2,
+      "unlabeledFormControlCount": 2,
+      "dialogCount": 0,
+      "landmarkCount": 4,
+      "liveRegionCount": 0,
+      "headings": [
+        {
+          "level": 1,
+          "text": "Complete your order"
+        },
+        {
+          "level": 3,
+          "text": "Contact details"
+        },
+        {
+          "level": 2,
+          "text": "Order summary"
+        }
+      ],
+      "textSample": "AF AccessForge benchmark Before Verified repair Rejected regression SECURE CHECKOUT Complete your order A deterministic page with eight repair contracts. Contact details Email address Card number Delivery address 8 Forge Street Edit delivery address Review shipping options Confirm Order has not been submitted. Order summary ⌨ Inclusive keyboard Graphite · 1 item $42 Subtotal $42.00 Shipping Free Total $42.00 The verified repair preserves this layout.",
+      "htmlBytes": 9819,
+      "truncated": false
+    }
+  },
+  "axe": {
+    "violationCount": 1,
+    "incompleteCount": 0,
+    "violations": [
+      {
+        "id": "label",
+        "impact": "critical",
+        "description": "Ensure every form element has a label",
+        "help": "Form elements must have labels",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.12/label?application=playwright",
+        "tags": [
+          "cat.forms",
+          "wcag2a",
+          "wcag412",
+          "section508",
+          "section508.22.n",
+          "TTv5",
+          "TT5.c",
+          "EN-301-549",
+          "EN-9.4.1.2",
+          "ACT",
+          "RGAAv4",
+          "RGAA-11.1.1"
+        ],
+        "nodes": [
+          {
+            "impact": "critical",
+            "html": "<input id=\"email\" type=\"email\" value=\"customer@example.com\" name=\"email\">",
+            "target": [
+              "#email"
+            ],
+            "failureSummary": "Fix any of the following:\n  Element does not have an implicit (wrapped) <label>\n  Element does not have an explicit <label>\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element has no placeholder attribute\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+          },
+          {
+            "impact": "critical",
+            "html": "<input class=\"invalid-field\" id=\"card\" inputmode=\"numeric\" aria-invalid=\"true\" value=\"4242 4242\" name=\"card\">",
+            "target": [
+              "#card"
+            ],
+            "failureSummary": "Fix any of the following:\n  Element does not have an implicit (wrapped) <label>\n  Element does not have an explicit <label>\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute\n  Element has no placeholder attribute\n  Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+          }
+        ]
+      }
+    ]
+  },
+  "keyboard": {
+    "requestedSteps": 20,
+    "uniqueFocusableElements": 8,
+    "trace": [
+      {
+        "index": 0,
+        "key": "Tab",
+        "tag": "a",
+        "id": null,
+        "role": null,
+        "accessibleName": "AF AccessForge benchmark",
+        "selector": "div#root > div > header > a",
+        "tabIndex": 0,
+        "focusVisible": true
+      },
+      {
+        "index": 1,
+        "key": "Tab",
+        "tag": "button",
+        "id": null,
+        "role": null,
+        "accessibleName": "Before",
+        "selector": "div > header > nav > div > button:nth-of-type(1)",
+        "tabIndex": 0,
+        "focusVisible": true
+      },
+      {
+        "index": 2,
+        "key": "Tab",
+        "tag": "button",
+        "id": null,
+        "role": null,
+        "accessibleName": "Verified repair",
+        "selector": "div > header > nav > div > button:nth-of-type(2)",
+        "tabIndex": 0,
+        "focusVisible": true
+      },
+      {
+        "index": 3,
+        "key": "Tab",
+        "tag": "button",
+        "id": null,
+        "role": null,
+        "accessibleName": "Rejected regression",
+        "selector": "div > header > nav > div > button:nth-of-type(3)",
+        "tabIndex": 0,
+        "focusVisible": true
+      },
+      {
+        "index": 4,
+        "key": "Tab",
+        "tag": "input",
+        "id": "email",
+        "role": null,
+        "accessibleName": "customer@example.com",
+        "selector": "input#email",
+        "tabIndex": 0,
+        "focusVisible": true
+      },
+      {
+        "index": 5,
+        "key": "Tab",
+        "tag": "input",
+        "id": "card",
+        "role": null,
+        "accessibleName": "4242 4242",
+        "selector": "input#card",
+        "tabIndex": 0,
+        "focusVisible": true
+      },
+      {
+        "index": 6,
+        "key": "Tab",
+        "tag": "button",
+        "id": null,
+        "role": null,
+        "accessibleName": "Review shipping options",
+        "selector": "main#checkout > section > button",
+        "tabIndex": 0,
+        "focusVisible": true
+      },
+      {
+        "index": 7,
+        "key": "Tab",
+        "tag": "button",
+        "id": null,
+        "role": null,
+        "accessibleName": "Confirm",
+        "selector": "main#checkout > section > div:nth-of-type(3) > button",
+        "tabIndex": 0,
+        "focusVisible": true
+      },
+      {
+        "index": 8,
+        "key": "Tab",
+        "tag": null,
+        "id": null,
+        "role": null,
+        "accessibleName": null,
+        "selector": null,
+        "tabIndex": null,
+        "focusVisible": false
+      },
+      {
+        "index": 9,
+        "key": "Tab",
+        "tag": "a",
+        "id": null,
+        "role": null,
+        "accessibleName": "AF AccessForge benchmark",
+        "selector": "div#root > div > header > a",
+        "tabIndex": 0,
+        "focusVisible": true
+      },
+      {
+        "index": 10,
+        "key": "Tab",
+        "tag": "button",
+        "id": null,
+        "role": null,
+        "accessibleName": "Before",
+        "selector": "div > header > nav > div > button:nth-of-type(1)",
+        "tabIndex": 0,
+        "focusVisible": true
+      },
+      {
+        "index": 11,
+        "key": "Tab",
+        "tag": "button",
+        "id": null,
+        "role": null,
+        "accessibleName": "Verified repair",
+        "selector": "div > header > nav > div > button:nth-of-type(2)",
+        "tabIndex": 0,
+        "focusVisible": true
+      },
+      {
+        "index": 12,
+        "key": "Tab",
+        "tag": "button",
+        "id": null,
+        "role": null,
+        "accessibleName": "Rejected regression",
+        "selector": "div > header > nav > div > button:nth-of-type(3)",
+        "tabIndex": 0,
+        "focusVisible": true
+      },
+      {
+        "index": 13,
+        "key": "Tab",
+        "tag": "input",
+        "id": "email",
+        "role": null,
+        "accessibleName": "customer@example.com",
+        "selector": "input#email",
+        "tabIndex": 0,
+        "focusVisible": true
+      },
+      {
+        "index": 14,
+        "key": "Tab",
+        "tag": "input",
+        "id": "card",
+        "role": null,
+        "accessibleName": "4242 4242",
+        "selector": "input#card",
+        "tabIndex": 0,
+        "focusVisible": true
+      },
+      {
+        "index": 15,
+        "key": "Tab",
+        "tag": "button",
+        "id": null,
+        "role": null,
+        "accessibleName": "Review shipping options",
+        "selector": "main#checkout > section > button",
+        "tabIndex": 0,
+        "focusVisible": true
+      },
+      {
+        "index": 16,
+        "key": "Tab",
+        "tag": "button",
+        "id": null,
+        "role": null,
+        "accessibleName": "Confirm",
+        "selector": "main#checkout > section > div:nth-of-type(3) > button",
+        "tabIndex": 0,
+        "focusVisible": true
+      },
+      {
+        "index": 17,
+        "key": "Tab",
+        "tag": null,
+        "id": null,
+        "role": null,
+        "accessibleName": null,
+        "selector": null,
+        "tabIndex": null,
+        "focusVisible": false
+      },
+      {
+        "index": 18,
+        "key": "Tab",
+        "tag": "a",
+        "id": null,
+        "role": null,
+        "accessibleName": "AF AccessForge benchmark",
+        "selector": "div#root > div > header > a",
+        "tabIndex": 0,
+        "focusVisible": true
+      },
+      {
+        "index": 19,
+        "key": "Tab",
+        "tag": "button",
+        "id": null,
+        "role": null,
+        "accessibleName": "Before",
+        "selector": "div > header > nav > div > button:nth-of-type(1)",
+        "tabIndex": 0,
+        "focusVisible": true
+      }
+    ]
+  },
+  "artifacts": {
+    "root": "/Users/Admin/Desktop/Other project/OpenForge/packages/scanner/artifacts/scanner/c1ac412d-a1e0-446e-b86d-dbce5bb5a59f",
+    "screenshot": "/Users/Admin/Desktop/Other project/OpenForge/packages/scanner/artifacts/scanner/c1ac412d-a1e0-446e-b86d-dbce5bb5a59f/page.png"
+  },
+  "warnings": []
+}
