@@ -28,7 +28,7 @@
   },
   "dependencies": {
     "@axe-core/playwright": "^4.10.2",
-    "commander": "^14.0.0",
+    "commander": "^15.0.0",
     "ipaddr.js": "^2.2.0",
     "playwright": "^1.55.0"
   },
