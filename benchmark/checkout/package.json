@@ -15,15 +15,15 @@
     "evaluate:sample": "node ../evaluation/summarize.mjs --input ../evaluation/fixtures/deterministic-sample.json --manifest ../manifest.json --format markdown"
   },
   "dependencies": {
-    "react": "^19.2.7",
-    "react-dom": "^19.2.7"
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.10.2",
     "@playwright/test": "^1.55.0",
     "@types/node": "^22.15.30",
-    "@types/react": "^19.2.0",
-    "@types/react-dom": "^19.2.0",
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.4",
     "@vitejs/plugin-react": "^6.0.3",
     "typescript": "^5.8.3",
     "vite": "^8.1.3",
