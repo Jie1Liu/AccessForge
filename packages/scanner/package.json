@@ -27,10 +27,10 @@
     "test:browser": "vitest run tests/dom-summary.browser.test.ts tests/scanner.browser.test.ts"
   },
   "dependencies": {
-    "@axe-core/playwright": "^4.10.2",
-    "commander": "^14.0.0",
-    "ipaddr.js": "^2.2.0",
-    "playwright": "^1.55.0"
+    "@axe-core/playwright": "^4.13.0",
+    "commander": "^15.0.0",
+    "ipaddr.js": "^2.5.0",
+    "playwright": "^1.62.1"
   },
   "devDependencies": {
     "@types/node": "^22.15.30",
